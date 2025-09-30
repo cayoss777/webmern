@@ -1,0 +1,14 @@
+{
+  "name": "mern-py-all",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Claudio",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.18.3"
+  }
+}
