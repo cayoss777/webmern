@@ -14,4 +14,10 @@ app.use(express.static("uploads"));
 // Configure Header HTTP - CORS
 app.use(cors());
 
+// Import routings
+const authRoutes = require("./router/auth");
+
+// Configure routings
+app.use(`/api/${API_VERSION}`, authRoutes);
+
 module.exports=app;
