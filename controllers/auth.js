@@ -1,5 +1,8 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/user");
+//Para login
+const jwt = require("../utils/jwt");
+
 
 async function register(req, res) {
   try {
@@ -41,6 +44,59 @@ async function register(req, res) {
   }
 }
 
+// Para login
+
+
+
+
+async function login(req, res) {
+  try {
+    const { email, password } = req.body;
+
+    // 🧩 Validar campos requeridos
+    if (!email || !password) {
+      return res.status(400).json({ msg: "El email y la contraseña son obligatorios" });
+    }
+
+    const emailLowerCase = email.toLowerCase();
+
+    // 🧩 Buscar usuario
+    const userStore = await User.findOne({ email: emailLowerCase });
+
+    if (!userStore) {
+      return res.status(404).json({ msg: "El usuario no existe" });
+    }
+
+    // 🧩 Comparar contraseña
+    const passwordMatch = await bcrypt.compare(password, userStore.password);
+    if (!passwordMatch) {
+      return res.status(400).json({ msg: "Contraseña incorrecta" });
+    }
+
+    // 🧩 Verificar si el usuario está activo
+    if (!userStore.active) {
+      return res.status(401).json({ msg: "Usuario no autorizado o inactivo" });
+    }
+
+    // 🧩 Generar tokens
+    const accessToken = jwt.createAccessToken(userStore);
+    const refreshToken = jwt.createRefreshToken(userStore);
+
+    return res.status(200).json({
+      msg: "Inicio de sesión exitoso",
+      access: accessToken,
+      refresh: refreshToken,
+    });
+
+  } catch (error) {
+    console.error("Error en login:", error);
+    return res.status(500).json({ msg: "Error del servidor", error: error.message });
+  }
+}
+
+module.exports = { login };
+
 module.exports = {
   register,
+  login,
 };
