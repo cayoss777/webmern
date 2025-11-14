@@ -2,6 +2,8 @@ const bcrypt = require("bcryptjs");
 const User = require("../models/user");
 //Para login
 const jwt = require("../utils/jwt");
+//para token
+const { JWT_SECRET_KEY } = require("../constante");
 
 
 async function register(req, res) {
@@ -94,9 +96,47 @@ async function login(req, res) {
   }
 }
 
-module.exports = { login };
+
+// Función Auth
+async function refreshAccessToken(req, res) {
+  try {
+    const { token } = req.body;
+
+    if (!token) {
+      return res.status(400).send({ msg: "Token requerido" });
+    }
+
+    // Decodificar token (debe ser jwt.verify)
+    let payload;
+    try {
+      payload = jwt.decoded(token);
+    } catch (error) {
+      return res.status(400).send({ msg: "Token inválido o expirado" });
+    }
+
+    const { user_id } = payload;
+
+    // Buscar usuario con await
+    const userStorage = await User.findById(user_id);
+
+    if (!userStorage) {
+      return res.status(404).send({ msg: "Usuario no encontrado" });
+    }
+
+    // Crear nuevo access token
+    const accessToken = jwt.createAccessToken(userStorage);
+
+    return res.status(200).send({ accessToken });
+
+  } catch (error) {
+    console.error("Error en refreshAccessToken:", error);
+    return res.status(500).send({ msg: "Error del servidor" });
+  }
+}
+
 
 module.exports = {
   register,
   login,
+  refreshAccessToken,
 };

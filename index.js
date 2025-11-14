@@ -28,7 +28,7 @@ mongoose.connect(MONGO_URI)
       console.log("✅ Conectado a MongoDB");
       app.listen(PORT, () => {
       console.log("######################");
-      console.log("###### API REST - con Express y HTML vv ######");
+      console.log("###### API REST - con Express y HTML ######");
       console.log("######################");
       console.log(`http://${IP_SERVER}:${PORT}/api/${API_VERSION}/`);
       });
