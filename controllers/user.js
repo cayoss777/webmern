@@ -1,7 +1,7 @@
 const bcrypt=require("bcryptjs");
 // La ruta exacta dependerá de cómo estén organizadas tus carpetas
 const User = require('../models/user');
-
+const image=require("../utils/image");
 async function getMe(req, res) {
   //console.log(req.headers.authorization);
   //console.log(req.user);
@@ -15,7 +15,6 @@ async function getMe(req, res) {
     res.status(200).send(response);
   }
 }
-
 async function getUsers(req, res) {
   const { active } = req.query;
 
@@ -36,15 +35,12 @@ async function createUser(req, res) {
   const user = new User({ ...req.body, active: false });
 
   const salt = bcrypt.genSaltSync(10);
-  const hashPassword = bcrypt.hashSync(password, salt); // Cambié 'has' por 'hash' como buena práctica
+  const hashPassword = bcrypt.hashSync(password, salt); 
   user.password = hashPassword;
-
   if (req.files.avatar) {
-    // TODO:
-    console.log("Procesar avatar");
+    const imagePath=image.getFilePath(req.files.avatar);
+    user.avatar=imagePath
   }
-
-  // --- AQUÍ EMPIEZA LA CORRECCIÓN ---
   try {
     // Usamos 'await' para esperar a que Mongoose guarde el usuario
     const userStored = await user.save();
