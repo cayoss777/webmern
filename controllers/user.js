@@ -1,5 +1,4 @@
 const bcrypt=require("bcryptjs");
-// La ruta exacta dependerá de cómo estén organizadas tus carpetas
 const User = require('../models/user');
 const image=require("../utils/image");
 async function getMe(req, res) {
@@ -29,7 +28,6 @@ async function getUsers(req, res) {
 
   res.status(200).send(response);
 }
-
 async function createUser(req, res) {
   const { password } = req.body;
   const user = new User({ ...req.body, active: false });
@@ -50,8 +48,27 @@ async function createUser(req, res) {
     res.status(400).send({ msg: "Error al crear el usuario", error: error.message }); 
   }
 }
+async function updateUser(req, res) {
+  const { id } = req.params;
+  const userData = req.body;
+
+  // Password
+  // Avatar
+
+  try {
+    // Le decimos a Node que espere (await) a que Mongoose actualice el usuario
+    await User.findByIdAndUpdate({ _id: id }, userData);
+    
+    // Si todo sale bien, enviamos la respuesta de éxito
+    res.status(200).send({ msg: "Actualizacion correcta" });
+  } catch (error) {
+    // Si la base de datos falla, capturamos el error aquí
+    res.status(400).send({ msg: "Error al actualizar el usuario" });
+  }
+}
 module.exports = {
   getMe,
   getUsers,
   createUser,
+  updateUser,
 };
