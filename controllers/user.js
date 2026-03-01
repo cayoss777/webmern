@@ -1,7 +1,6 @@
 const bcrypt=require("bcryptjs");
 const User = require('../models/user');
 const image=require("../utils/image");
-
 async function getMe(req, res) {
   //console.log(req.headers.authorization);
   //console.log(req.user);
@@ -77,9 +76,24 @@ async function updateUser(req, res) {
     res.status(400).send({ msg: "Error al actualizar el usuario" });
   }
 }
+async function deleteUser(req, res) {
+  const { id } = req.params;
+
+  try {
+    // Esperamos a que Mongoose encuentre y elimine al usuario por su ID
+    await User.findByIdAndDelete(id);
+    
+    // Si todo va bien, enviamos el mensaje de éxito
+    res.status(200).send({ msg: "Usuario eliminado" });
+  } catch (error) {
+    // Si ocurre un fallo en la base de datos, lo atrapamos aquí
+    res.status(400).send({ msg: "Error al eliminar el usuario" });
+  }
+}
 module.exports = {
   getMe,
   getUsers,
   createUser,
   updateUser,
+  deleteUser,
 };
