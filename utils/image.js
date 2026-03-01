@@ -11,4 +11,6 @@ function getFilePath(file) {
   return `avatar/${fileName}`;
 }
 
-module.exports = { getFilePath };
+module.exports = { 
+    getFilePath 
+};
