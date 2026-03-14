@@ -1,9 +1,9 @@
 import React from 'react'
 
-export function Auth() {
+export function Users() {
   return (
     <div>
-      <h1>Estamos en AUTH</h1>
+      <h1>Estamos en Users</h1>
     </div>
   )
 }
