@@ -3,13 +3,16 @@ import { Routes, Route } from "react-router-dom";
 
 import { AdminLayout } from "../layouts";
 import { Auth, Users, Blog,Cursos, Men } from "../pages/admin";
+import { useAuth } from "../hooks";
 
 
 
-//const user= {email:"cayo@gmail.com"};
+//const user= {email:"yimis@gmail.com"};
 const user = null;
 
 export function AdminRouter() {
+
+  console.log(useAuth());
   const loadLayout = (Layout, Page) => {
     return (
       <Layout>

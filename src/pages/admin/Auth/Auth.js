@@ -1,48 +1,43 @@
 import React, {useState} from 'react';
-import {Tab} from "semantic-ui-react";
-
+import { Tab } from "semantic-ui-react";
 //import { RegisterForm } from '../../../components/Admin/Auth';
-// Verifica que esta línea existe y la ruta es correcta:
-//import LogoWhite from '../assets/logo-white.png';
+import { RegisterForm } from '../../../components/Admin/Auth/RegisterForm/RegisterForm';
 import "./Auth.scss";
-import { RegisterForm } from '../../../components/Admin/Auth';
+import { LoginForm } from '../../../components/Admin/Auth/LoginForm/LoginForm';
 
 export function Auth() {
+    const [activeIndex, setActiveIndex] = useState(1); // 0 para empezar en "Entrar"
 
-  const [activeIndex, setActiveIndex]= useState(1);
-  const openLogin=()=>setActiveIndex(0);
-  const panes = [
-    {
-        menuItem: "Entrar",
-        render: () => (
-            <Tab.Pane>
-                <h2>Login FORM</h2>
-            </Tab.Pane>
-        ),
-    },
-    {
-        menuItem: "Nuevo usuario",
-        render: () => (
-            <Tab.Pane>
-                <h2>Register FORM</h2>
-      
-                
-            </Tab.Pane>
-        ),
-    },
-];
-  return (
-    <div className='auth'>
-      
+    const panes = [
+        {
+            menuItem: "Entrar",
+            render: () => (
+                <Tab.Pane>
+                    <h2>Login FORM</h2>
+                    {/* Aquí irá el LoginForm cuando lo crees */}
+                    <LoginForm />
+                </Tab.Pane>
+            ),
+        },
+        {
+            menuItem: "Nuevo usuario",
+            render: () => (
+                <Tab.Pane>
+                    <h2>Registero FORM</h2>
+                    <RegisterForm/>
+                </Tab.Pane>
+            ),
+        },
+    ];
 
-      
-      
-      
-      <Tab 
-      panes={panes} 
-      className="auth__form"
-      activeIndex={activeIndex} 
-      onTabChange={(_,data)=>setActiveIndex(data.activeIndex)}  />
-    </div>
-  )
+    return (
+        <div className='auth'>
+            <Tab 
+                panes={panes} 
+                className="auth__form"
+                activeIndex={activeIndex} 
+                onTabChange={(_, data) => setActiveIndex(data.activeIndex)} 
+            />
+        </div>
+    );
 }

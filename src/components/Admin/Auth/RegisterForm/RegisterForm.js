@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { Form } from "semantic-ui-react";
 import { useFormik } from "formik";
-import { Auth } from "../../../../api";
+
+//import { Auth } from "../../../../api";
+import { Auth } from "../../../../api/auth";
 import { initialValues, validationSchema } from "./RegisterForm.form";
 import "./RegisterForm.scss";
 
@@ -17,8 +19,9 @@ export function RegisterForm(props) {
     validateOnChange: false,
     onSubmit: async (formValue) => {
       try {
+        console.log(formValue);
         setError("");
-        await authController.register(formValue);
+       await authController.register(formValue);
         openLogin();
       } catch (error) {
         setError("Error en el servidor");
