@@ -4,7 +4,9 @@ export const AuthContext = createContext();
 
 export function AuthProvider(props) {
   const { children } = props;
+//  const [user,setUser] = useState({email:"yimi@gmail.com"});
   const [user,setUser] = useState(null);
+
   const [token,setToken] = useState(null);
 
   useEffect(() => {
@@ -12,10 +14,11 @@ export function AuthProvider(props) {
   }, []);
 
   const login = async (accessToken) => {
-    console.log("Login Context");
-    console.log(accessToken);
+    //console.log("Login Context");
+    //console.log(accessToken);
     try{
-      setUser({username:"yimi"});
+      console.log("TOKEN", accessToken);
+      setUser({username:"claudio"});
       setToken(accessToken);
       
     }catch (error){

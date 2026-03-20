@@ -5,7 +5,7 @@ import { useFormik } from "formik";
 
 import { inititalValues,validationSchema } from "./LoginForm.form";
 import { Auth } from "../../../../api/auth";
-
+import { useAuth } from "../../../../hooks";
 
 
 const authController = new Auth();
@@ -13,7 +13,7 @@ const authController = new Auth();
 
 export function LoginForm() {
 
-    //const { login } = useAuth();
+    const {login} = useAuth();
     
     const formik = useFormik({
     initialValues: inititalValues(),
@@ -22,6 +22,7 @@ export function LoginForm() {
     onSubmit: async (formValue) => {
       try {
         const response = await authController.login(formValue);
+        login(response.access);
         console.log(response);   
 //        authController.setAccessToken(response.access);
   //      authController.setRefreshToken(response.refresh);

@@ -8,11 +8,12 @@ import { useAuth } from "../hooks";
 
 
 //const user= {email:"yimis@gmail.com"};
-const user = null;
+//const user = null;
 
 export function AdminRouter() {
 
   console.log(useAuth());
+  const {user} = useAuth();
   const loadLayout = (Layout, Page) => {
     return (
       <Layout>
