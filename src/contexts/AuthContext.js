@@ -1,5 +1,8 @@
 import { useState, useEffect, createContext } from "react";
 
+import { User } from "../api";
+
+const userController=new User();
 export const AuthContext = createContext();
 
 export function AuthProvider(props) {
@@ -17,8 +20,13 @@ export function AuthProvider(props) {
     //console.log("Login Context");
     //console.log(accessToken);
     try{
+      const response=await userController.getMe(accessToken);
+      console.log(response);
+
       console.log("TOKEN", accessToken);
-      setUser({username:"claudio"});
+      delete response.password;
+      //setUser({username:"claudio"});
+      setUser(response);
       setToken(accessToken);
       
     }catch (error){
