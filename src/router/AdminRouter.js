@@ -13,6 +13,7 @@ import { useAuth } from "../hooks";
 export function AdminRouter() {
 
   console.log(useAuth());
+  
   const {user} = useAuth();
   const loadLayout = (Layout, Page) => {
     return (

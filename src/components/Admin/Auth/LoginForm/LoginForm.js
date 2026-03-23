@@ -24,10 +24,9 @@ export function LoginForm() {
         const response = await authController.login(formValue);
         login(response.access);
         console.log(response);   
-//        authController.setAccessToken(response.access);
-  //      authController.setRefreshToken(response.refresh);
-
-      //  login(response.access);
+        authController.setAccessToken(response.access);
+        authController.setRefreshToken(response.refresh);
+        login(response.access);
       } catch (error) {
         console.error(error);
       }

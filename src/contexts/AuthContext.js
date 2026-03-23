@@ -1,8 +1,10 @@
 import { useState, useEffect, createContext } from "react";
 
-import { User } from "../api";
+import { User,Auth } from "../api";
+import { hasExpiredToken } from "../utils";
 
 const userController=new User();
+const authController=new Auth();
 export const AuthContext = createContext();
 
 export function AuthProvider(props) {
@@ -11,19 +13,58 @@ export function AuthProvider(props) {
   const [user,setUser] = useState(null);
 
   const [token,setToken] = useState(null);
+  const [loading,setLaoding]=useState(true);
 
+
+  
   useEffect(() => {
-    // Comprobar si el usuario está logeado o no
+    (async()=>{
+      
+    const accessToken=authController.getAccessToken();
+    const refreshToken=authController.getRefreshToken();
+        // Comprobar si el usuario está logeado o no
+        //    console.log("asdf");
+        //    console.log("accessToken",accessToken);
+        //    console.log("refreshToken",refreshToken);
+    //await login(accessToken);
+
+      if (!accessToken || !refreshToken){
+        logout();
+          setLaoding(false);
+          return;
+      }
+      if(hasExpiredToken(accessToken)){
+        if (hasExpiredToken(refreshToken)){
+          logout();
+        }
+        else{
+//          await reLogin(refreshToken);
+        }
+      }else{
+        await login(accessToken);
+      }
+    
+    setLaoding(false);
+
+
+
+    
+    })();
   }, []);
+
+  //Relogin
+
+
+  
 
   const login = async (accessToken) => {
     //console.log("Login Context");
     //console.log(accessToken);
     try{
       const response=await userController.getMe(accessToken);
-      console.log(response);
+      //console.log(response);
 
-      console.log("TOKEN", accessToken);
+      //console.log("TOKEN", accessToken);
       delete response.password;
       //setUser({username:"claudio"});
       setUser(response);
@@ -34,11 +75,21 @@ export function AuthProvider(props) {
     }
   };
 
+
+  const logout=()=>{
+    setUser(null);
+    setToken(null);
+    authController.removeTokens();
+
+  }
   const data = {
     accessToken: token,
     user,
     login,
+    logout,
   };
 
+
+  if (loading) return null;
   return <AuthContext.Provider value={data}>{children}</AuthContext.Provider>;
 }

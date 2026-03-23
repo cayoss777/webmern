@@ -54,4 +54,63 @@ export class Auth {
       throw error;
     }
   }
+
+//Sesión completa de usuario
+
+
+async refreshAccessToken(refreshToken) {
+  try {
+    // Construye la URL para el endpoint de refresco
+    const url = `${this.baseApi}/${ENV.API_ROUTES.REFRESH_ACCESS_TOKEN}`;
+
+    // Define los parámetros de la petición POST
+    const params = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        token: refreshToken,   // envía el refreshToken al servidor
+      }),
+    };
+
+    // Hace la petición al servidor
+    const response = await fetch(url, params);
+    const result = await response.json();
+
+    // Si la respuesta no es 200, lanza un error
+    if (response.status !== 200) throw result;
+
+    // Devuelve el nuevo token u objeto recibido
+    return result;
+  } catch (error) {
+    // Si algo falla, lanza el error
+    throw error;
+  }
+}
+
+
+  setAccessToken(token) {
+    localStorage.setItem(ENV.JWT.ACCESS, token);
+  }
+
+  getAccessToken() {
+    return localStorage.getItem(ENV.JWT.ACCESS);
+  }
+
+  setRefreshToken(token) {
+    localStorage.setItem(ENV.JWT.REFRESH, token);
+  }
+
+  getRefreshToken() {
+    return localStorage.getItem(ENV.JWT.REFRESH);
+  }
+
+  removeTokens() {
+    localStorage.removeItem(ENV.JWT.ACCESS);
+    localStorage.removeItem(ENV.JWT.REFRESH);
+  }
+
+  
+
 }
