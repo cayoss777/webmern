@@ -5,3 +5,4 @@ export * from "./Blog";
 export * from "./Cursos";
 
 export * from "./Men";
+export * from "./News";

@@ -1,9 +1,9 @@
 import React from 'react'
 
-export function Courses() {
+export function News() {
   return (
     <div>
-      <h1> Es un Courses</h1>
+      <h1>Nuevos leter</h1>
     </div>
   )
 }

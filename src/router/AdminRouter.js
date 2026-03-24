@@ -2,7 +2,7 @@ import React from "react";
 import { Routes, Route } from "react-router-dom";
 
 import { AdminLayout } from "../layouts";
-import { Auth, Users, Blog,Cursos, Men } from "../pages/admin";
+import { Auth, Users, Blog,Cursos, Men, News } from "../pages/admin";
 import { useAuth } from "../hooks";
 
 
@@ -48,11 +48,15 @@ export function AdminRouter() {
           />
 
    
-                         <Route
+            <Route
             path="/admin/men"
             element={loadLayout(AdminLayout, Men)}
           />
           
+          <Route
+            path="/admin/news"
+            element={loadLayout(AdminLayout, News)}
+          />
         </>
       )}
     </Routes>
